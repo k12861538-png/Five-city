@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Five Map - خريطة حياتك الحقيقية</title>
+    <link rel="stylesheet" href="fivemap-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        .leaflet-control-attribution {
+            background: rgba(20, 20, 20, 0.9) !important;
+            color: #F5F5F5 !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='40' fill='%23FF6B35'/%3E%3Cpath d='M80 40 L120 40 L130 80 L130 140 Q130 160 110 160 L90 160 Q70 160 70 140 L70 80 Z' fill='%23F5F5F5'/%3E%3Ccircle cx='100' cy='100' r='8' fill='%23FF6B35'/%3E%3Cpath d='M55 160 L145 160 L140 180 L60 180 Z' fill='%23F5F5F5' opacity='0.6'/%3E%3C/svg%3E" alt="Five Map Logo" class="logo-icon">
+                <span>Five Map</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#about">عن الخدمة</a></li>
+                <li><a href="#features">المميزات</a></li>
+                <li><a href="#map">الخريطة</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">خريطة <span>حياتك الحقيقية</span></h1>
+            <p class="hero-subtitle">اكتشف وتابع أهم الأماكن في حياتك بتقنية متطورة جداً</p>
+            <button class="btn btn-primary" onclick="scrollToSection('about')">ابدأ الآن</button>
+        </div>
+        <div class="hero-animation">
+            <div class="animated-map">
+                <i class="fas fa-map"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>عن Five Map</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>منصة متطورة جداً تساعدك على تتبع وإدارة أهم الأماكن والذكريات في حياتك. مع تقنيات حديثة وتصميم احترافي، نوفر لك تجربة لا تُنسى.</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i> خرائط حقيقية وحية</li>
+                        <li><i class="fas fa-check-circle"></i> تتبع مواقع مهمة</li>
+                        <li><i class="fas fa-check-circle"></i> حفظ الذكريات والصور</li>
+                        <li><i class="fas fa-check-circle"></i> تجربة مستخدم احترافية</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <div class="image-box">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='40' fill='%23FF6B35'/%3E%3Cpath d='M80 40 L120 40 L130 80 L130 140 Q130 160 110 160 L90 160 Q70 160 70 140 L70 80 Z' fill='%23F5F5F5'/%3E%3Ccircle cx='100' cy='100' r='8' fill='%23FF6B35'/%3E%3Cpath d='M55 160 L145 160 L140 180 L60 180 Z' fill='%23F5F5F5' opacity='0.6'/%3E%3C/svg%3E" alt="Five Map" class="brand-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2>المميزات المتطورة جداً</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-satellite"></i>
+                    </div>
+                    <h3>خرائط متقدمة</h3>
+                    <p>خرائط حية وفعّالة مع تحديثات مستمرة وفورية</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h3>تخطيط المسارات</h3>
+                    <p>احسب أفضل المسارات والمسافات بدقة عالية</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>حفظ الذكريات</h3>
+                    <p>احفظ صورك والذكريات مع المواقع تلقائياً</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>تنبيهات ذكية</h3>
+                    <p>احصل على تنبيهات عند الوصول للأماكن المهمة</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>أمان عالي جداً</h3>
+                    <p>حماية كاملة لخصوصيتك وبيانات حياتك</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-zap"></i>
+                    </div>
+                    <h3>أداء عالي</h3>
+                    <p>سرعة فائقة وأداء متطور جداً في كل شيء</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced Stats Section -->
+    <section class="advanced-stats">
+        <div class="container">
+            <h2>إحصائيات متطورة</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users-tie"></i></div>
+                    <div class="stat-content">
+                        <h3>50,000+</h3>
+                        <p>مستخدم نشط</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-map-pin"></i></div>
+                    <div class="stat-content">
+                        <h3>1,000,000+</h3>
+                        <p>موقع مسجل</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-globe"></i></div>
+                    <div class="stat-content">
+                        <h3>150+</h3>
+                        <p>دول مغطاة</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-server"></i></div>
+                    <div class="stat-content">
+                        <h3>99.99%</h3>
+                        <p>نسبة التوفر</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="map" class="map-section">
+        <div class="container">
+            <h2>استكشف الخريطة الذكية</h2>
+            <div class="map-container">
+                <div id="map" class="map"></div>
+                <div class="map-info">
+                    <div class="info-card">
+                        <i class="fas fa-info-circle"></i>
+                        <p>انقر على الخريطة لإضافة مواقع جديدة لحياتك</p>
+                    </div>
+                </div>
+                <div class="map-legend">
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #FF6B35;"></span>
+                        <span>مواقع مهمة</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #00D4FF;"></span>
+                        <span>مواقع جديدة</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section class="technology">
+        <div class="container">
+            <h2>تقنيات متطورة جداً</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <i class="fas fa-code"></i>
+                    <h3>HTML5 & CSS3</h3>
+                    <p>أحدث تقنيات الويب</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-database"></i>
+                    <h3>Database Sync</h3>
+                    <p>مزامنة فورية للبيانات</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Encryption</h3>
+                    <p>تشفير متقدم آمن</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Responsive</h3>
+                    <p>متوافق مع جميع الأجهزة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <h2>فوائد استخدام Five Map</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-number">1</div>
+                    <h3>تنظيم حياتك</h3>
+                    <p>رتب مواقعك وذكرياتك بطريقة احترافية منظمة</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">2</div>
+                    <h3>توفير الوقت</h3>
+                    <p>احسب المسارات بسرعة وتجنب الزحام</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">3</div>
+                    <h3>الأمان والخصوصية</h3>
+                    <p>بيانات محمية بأعلى معايير الأمان</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">4</div>
+                    <h3>ذكريات لا تُنسى</h3>
+                    <p>احفظ كل لحظة جميلة في حياتك</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>ابدأ رحلتك الآن</h2>
+                <p>اكتشف عالم متطور من الخرائط والذكريات</p>
+                <button class="btn btn-primary btn-large" onclick="scrollToSection('map')">ابدأ الاستكشاف</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Five Map</h4>
+                    <p>خريطة حياتك الحقيقية - منصة متطورة جداً لتتبع وإدارة أهم الأماكن والذكريات</p>
+                    <div class="footer-logo">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='40' fill='%23FF6B35'/%3E%3Cpath d='M80 40 L120 40 L130 80 L130 140 Q130 160 110 160 L90 160 Q70 160 70 140 L70 80 Z' fill='%23F5F5F5'/%3E%3Ccircle cx='100' cy='100' r='8' fill='%23FF6B35'/%3E%3Cpath d='M55 160 L145 160 L140 180 L60 180 Z' fill='%23F5F5F5' opacity='0.6'/%3E%3C/svg%3E" alt="Five Map" class="footer-logo-img">
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>الروابط السريعة</h4>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">عن الخدمة</a></li>
+                        <li><a href="#features">المميزات</a></li>
+                        <li><a href="#map">الخريطة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>عن المنصة</h4>
+                    <ul>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">شروط الاستخدام</a></li>
+                        <li><a href="#">الأمان</a></li>
+                        <li><a href="#">المدونة</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Five Map. جميع الحقوق محفوظة. | تم التطوير بحب واحترافية عالية جداً</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="fivemap-script.js"></script>
+</body>
+</html>
